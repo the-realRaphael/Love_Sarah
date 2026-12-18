@@ -66,36 +66,59 @@ function heartBurst() {
   }
 }
 
-// Roses rise from the bottom edge and bloom. New presses add more roses.
+// Roses rise from the bottom edge, open in layered petals, and sway gently.
 const roseGarden = document.getElementById("roseGarden");
-let roseCount = 0;
+function petalRing(className, count, offset = 0) {
+  const petals = Array.from({ length: count }, (_, index) => {
+    const angle = (360 / count) * index + offset;
+    return `<i class="rose-petal" style="--angle:${angle}deg"></i>`;
+  }).join("");
+  return `<div class="petal-ring ${className}">${petals}</div>`;
+}
+
 function addRose(left, scale = 1, lean = 0) {
   const rose = document.createElement("div");
-  rose.className = "rose sparkle";
-  rose.style.left = `${left}%`;
+  const stemHeight = 132 + Math.random() * 66;
+  const delay = Math.round(Math.random() * 170);
+  rose.className = "rose";
+  rose.style.left = `calc(${left}% - 52px)`;
   rose.style.setProperty("--lean", `${lean}deg`);
-  rose.style.transform = `scale(${scale})`;
+  rose.style.setProperty("--scale", scale.toFixed(2));
+  rose.style.setProperty("--stem-height", `${stemHeight}px`);
+  rose.style.setProperty("--rise-delay", `${delay}ms`);
+  rose.style.setProperty("--sway-duration", `${4.1 + Math.random() * 2.5}s`);
+  rose.style.setProperty("--sway-delay", `${Math.random() * -4}s`);
   rose.innerHTML = `
-    <div class="stem"></div>
-    <div class="leaf"></div>
-    <div class="leaf right"></div>
-    <div class="bud">
-      <i class="petal p1"></i><i class="petal p2"></i>
-      <i class="petal p3"></i><i class="petal p4"></i><i class="center"></i>
+    <div class="rose-plant">
+      <div class="rose-stem"></div>
+      <i class="rose-leaf left"></i>
+      <i class="rose-leaf right"></i>
+      <i class="rose-leaf lower"></i>
+      <i class="rose-thorn one"></i>
+      <i class="rose-thorn two"></i>
+      <div class="rose-flower">
+        ${petalRing("outer", 8, 0)}
+        ${petalRing("middle", 7, 18)}
+        ${petalRing("inner", 5, 36)}
+        <i class="rose-heart"></i>
+      </div>
     </div>`;
   roseGarden.appendChild(rose);
-  roseCount++;
-  // Keep the page light and uncluttered if the button is pressed many times.
-  if (roseGarden.children.length > 24) roseGarden.firstElementChild.remove();
+
+  // Prevent an unlimited number of flowers from accumulating after repeated taps.
+  while (roseGarden.children.length > 28) {
+    roseGarden.firstElementChild.remove();
+  }
 }
+
 function sendRoseBouquet(count = 7) {
   for (let i = 0; i < count; i++) {
     setTimeout(() => {
-      const left = 3 + Math.random() * 92;
-      const scale = .62 + Math.random() * .48;
+      const left = 3 + Math.random() * 94;
+      const scale = .68 + Math.random() * .48;
       const lean = (Math.random() - .5) * 15;
       addRose(left, scale, lean);
-    }, i * 125);
+    }, i * 145);
   }
 }
 document.getElementById("roseButton").addEventListener("click", () => {

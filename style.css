@@ -50,21 +50,33 @@ body{margin:0;background:linear-gradient(135deg,#fce8ec,#fbd9e1 55%,#fce9ed);col
 .letter .signoff{margin-top:26px}.letter .signoff span{color:#c33362}.letter .signature{margin:0;color:#a36a7e}.letter .signature-name{margin:0}
 footer{text-align:center;padding:12px 20px 140px;color:#a46b7e;font-size:.85rem}footer span{color:#b11c50}
 
-/* Roses are drawn in CSS, so no extra image files are needed. */
-.rose-garden{position:fixed;bottom:0;left:0;width:100%;height:0;z-index:8;pointer-events:none}
-.rose{position:absolute;bottom:0;width:82px;height:190px;transform-origin:bottom center;animation:roseGrow 1.35s cubic-bezier(.2,.8,.25,1) both}
-.rose .stem{position:absolute;bottom:0;left:39px;width:4px;height:135px;border-radius:5px;background:linear-gradient(90deg,#347448,#70a66b);transform:rotate(var(--lean,0deg));transform-origin:bottom}
-.rose .leaf{position:absolute;width:29px;height:14px;background:linear-gradient(135deg,#70a96e,#2f754b);border-radius:100% 0 100% 0;bottom:54px;left:16px;transform:rotate(-27deg)}
-.rose .leaf.right{left:42px;bottom:83px;transform:scaleX(-1) rotate(-25deg)}
-.rose .bud{position:absolute;bottom:126px;left:26px;width:34px;height:34px;transform:scale(.1);animation:budOpen .8s 1s ease-out forwards}
-.rose .petal{position:absolute;width:21px;height:25px;background:radial-gradient(circle at 35% 28%,#ff9bb6 0,#d92e61 52%,#8e123c 100%);border-radius:60% 60% 45% 45%;box-shadow:inset -2px -3px 4px #7b103c38}
-.rose .petal.p1{left:7px;top:0;transform:rotate(0deg)}.rose .petal.p2{left:0;top:7px;transform:rotate(-48deg)}.rose .petal.p3{left:14px;top:7px;transform:rotate(48deg)}
-.rose .petal.p4{left:6px;top:12px;width:22px;height:19px;background:radial-gradient(circle at 40% 20%,#ffb0c4,#b4164b 75%);border-radius:50%}
-.rose .center{position:absolute;left:13px;top:13px;width:10px;height:12px;border-radius:50%;background:#f65d83;z-index:2}
-@keyframes roseGrow{0%{transform:translateY(100%) rotate(var(--lean,0deg)) scale(.75);opacity:0}100%{transform:translateY(0) rotate(var(--lean,0deg)) scale(1);opacity:1}}
-@keyframes budOpen{0%{transform:scale(.1) rotate(-25deg)}70%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-.rose.sparkle{animation:roseGrow 1.35s cubic-bezier(.2,.8,.25,1) both,bob 3.8s 1.4s ease-in-out infinite alternate}
-@keyframes bob{from{translate:0 0}to{translate:0 -5px}}
+/* Roses are layered CSS blooms with gently moving stems and leaves. */
+.rose-garden{position:fixed;bottom:0;left:0;width:100%;height:0;z-index:8;pointer-events:none;overflow:visible}
+.rose{position:absolute;bottom:0;width:104px;height:265px;transform-origin:50% 100%;transform:scale(var(--scale,1));animation:roseRise 1.65s cubic-bezier(.18,.76,.22,1) both;animation-delay:var(--rise-delay,0ms);filter:drop-shadow(0 5px 5px #56132a20)}
+.rose-plant{position:absolute;inset:0;transform-origin:50% 100%;animation:roseSway var(--sway-duration,4.8s) ease-in-out infinite alternate;animation-delay:var(--sway-delay,0ms)}
+.rose-stem{position:absolute;left:49px;bottom:0;width:5px;height:var(--stem-height,155px);border-radius:100% 100% 3px 3px;background:linear-gradient(90deg,#205b38 0%,#4f9758 35%,#75ad6b 55%,#28643d 100%);box-shadow:inset 1px 0 1px #b5d49370}
+.rose-stem:before{content:"";position:absolute;inset:0 1px 0 auto;width:1px;background:#b5d49365;border-radius:2px}
+.rose-leaf{position:absolute;width:34px;height:18px;background:linear-gradient(145deg,#a5c77b 0%,#55965b 38%,#24613e 100%);border-radius:100% 0 100% 0;box-shadow:inset 1px 1px 2px #e5f1b780,0 2px 3px #1b4a3028;transform-origin:0 100%}
+.rose-leaf:after{content:"";position:absolute;left:3px;top:50%;width:84%;height:1px;background:#d7e6a6a6;transform:rotate(-17deg);transform-origin:left center}
+.rose-leaf.left{left:20px;bottom:calc(var(--stem-height,155px)*.34);transform:rotate(-22deg)}
+.rose-leaf.right{left:52px;bottom:calc(var(--stem-height,155px)*.57);transform:scaleX(-1) rotate(-18deg)}
+.rose-leaf.lower{left:48px;bottom:calc(var(--stem-height,155px)*.17);width:27px;height:14px;transform:scaleX(-1) rotate(-32deg)}
+.rose-thorn{position:absolute;width:0;height:0;border-left:4px solid transparent;border-right:2px solid transparent;border-bottom:10px solid #3f7948;filter:drop-shadow(0 1px 0 #a2c47a65)}
+.rose-thorn.one{left:44px;bottom:calc(var(--stem-height,155px)*.28);transform:rotate(-42deg)}
+.rose-thorn.two{left:53px;bottom:calc(var(--stem-height,155px)*.72);transform:rotate(135deg)}
+.rose-flower{position:absolute;left:8px;bottom:calc(var(--stem-height,155px) - 9px);width:88px;height:82px;transform-origin:50% 85%;animation:roseBloom .95s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--rise-delay,0ms) + 650ms)}
+.rose-flower:after{content:"";position:absolute;left:35px;bottom:2px;width:18px;height:16px;background:linear-gradient(180deg,#4e8e4d,#235c38);clip-path:polygon(50% 100%,0 0,40% 28%,50% 0,60% 28%,100% 0);z-index:-1}
+.petal-ring{position:absolute;inset:0}
+.rose-petal{position:absolute;left:50%;top:51%;width:29px;height:39px;margin-left:-14.5px;margin-top:-31px;border-radius:72% 72% 48% 48%;transform-origin:50% 83%;transform:rotate(var(--angle)) translateY(-8px);background:radial-gradient(ellipse at 35% 22%,#ffc0d0 0%,#f46e91 25%,#d52d62 62%,#87113b 100%);box-shadow:inset -3px -4px 6px #75103440,inset 2px 2px 4px #ffe0e870,0 2px 4px #72103426}
+.rose-petal:after{content:"";position:absolute;inset:3px 5px 8px 4px;border-radius:70% 70% 48% 48%;border-left:1px solid #ffd1dc8a;transform:rotate(8deg)}
+.petal-ring.outer .rose-petal{width:32px;height:43px;margin-left:-16px;margin-top:-34px;background:radial-gradient(ellipse at 36% 20%,#ffb6c9 0%,#ef5b83 31%,#c41d53 72%,#791039 100%)}
+.petal-ring.middle .rose-petal{width:25px;height:35px;margin-left:-12.5px;margin-top:-28px;background:radial-gradient(ellipse at 34% 20%,#ffc3d2 0%,#eb4d79 45%,#a81748 100%);z-index:2}
+.petal-ring.inner .rose-petal{width:18px;height:26px;margin-left:-9px;margin-top:-21px;background:radial-gradient(ellipse at 38% 20%,#ffd0dc 0%,#e83e70 45%,#a41043 100%);z-index:3}
+.rose-heart{position:absolute;left:39px;top:35px;width:12px;height:16px;border-radius:70% 70% 55% 55%;background:linear-gradient(135deg,#ffb1c6,#b7154c);box-shadow:inset -2px -2px 3px #74103960;z-index:4;transform:rotate(16deg)}
+@keyframes roseRise{0%{transform:translateY(105%) scale(var(--scale,1));opacity:0}100%{transform:translateY(0) scale(var(--scale,1));opacity:1}}
+@keyframes roseBloom{0%{transform:scale(.08) rotate(-24deg);filter:brightness(.8)}68%{transform:scale(1.12) rotate(5deg);filter:brightness(1.08)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+@keyframes roseSway{from{transform:rotate(-2.3deg)}to{transform:rotate(2.3deg)}}
+@media(max-width:600px){.rose{width:92px;height:245px}.rose-flower{transform:scale(.88);transform-origin:50% 85%}}
 @media(max-width:760px){.comfort-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.hero{min-height:390px;padding-top:65px}.panel{padding:36px 18px;border-radius:22px}.reason{padding:13px;gap:11px}.reason-icon{width:42px;height:42px;flex-basis:42px}.reason p{font-size:.9rem}.number{width:29px;height:29px;flex-basis:29px}.photo-hint{grid-column:1/-1}.love-card{padding:29px 15px}.rose{transform:scale(.78);transform-origin:bottom center}}
+@media(max-width:600px){.hero{min-height:390px;padding-top:65px}.panel{padding:36px 18px;border-radius:22px}.reason{padding:13px;gap:11px}.reason-icon{width:42px;height:42px;flex-basis:42px}.reason p{font-size:.9rem}.number{width:29px;height:29px;flex-basis:29px}.photo-hint{grid-column:1/-1}.love-card{padding:29px 15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
