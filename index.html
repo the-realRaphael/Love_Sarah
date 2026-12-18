@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbe1e7">
+  <meta name="description" content="A little pocket of love, roses, and smiles made just for Sarah.">
+  <title>For Sarah, With Love ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-hearts" aria-hidden="true"></div>
+  <div class="rose-garden" id="roseGarden" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">a little pocket of happiness, made just for Sarah</p>
+    <h1>Distance Means Nothing</h1>
+    <div class="ornament"><span></span> ♥ <span></span></div>
+    <p class="subtitle">For the girl who makes my world softer, brighter, and a whole lot more beautiful.</p>
+    <div class="hero-tag">Hi, Sarah. You're very loved. ♡</div>
+    <a class="scroll-cue" href="#little-happiness">scroll for a little love <span>↓</span></a>
+  </header>
+
+  <main>
+    <section class="love-card">
+      <p class="small-kicker">YOUR DAILY REMINDER</p>
+      <h2>In case today forgot to tell you…</h2>
+      <p class="big-reminder">You're my favourite person, Sarah.</p>
+      <button id="loveButton" class="primary-button">💌 Remind me again</button>
+      <p id="loveMessage" class="live-message" aria-live="polite">And yes, I'd still choose you in every lifetime. ❤️</p>
+    </section>
+
+    <section class="comfort panel" id="little-happiness">
+      <div class="section-heading">
+        <span class="pill">♡ SARAH'S LITTLE COMFORT CORNER</span>
+        <h2>Today's menu: extra care</h2>
+        <p>No pressure to be cheerful. Just pick a little something you'd like right now.</p>
+      </div>
+      <div class="comfort-grid">
+        <button class="comfort-card" data-comfort="Sending you the warmest virtual hug. Stay wrapped up as long as you need. 🤗">
+          <span>🤗</span><strong>Virtual hug</strong><small>Maximum squeeze. Zero asking.</small>
+        </button>
+        <button class="comfort-card" data-comfort="A cup of something warm, your comfiest blanket, and absolutely no unnecessary responsibilities. ☕">
+          <span>☕</span><strong>Something cozy</strong><small>A tiny reminder to rest.</small>
+        </button>
+        <button class="comfort-card" data-comfort="Official permission to ignore the world for a bit and be as cozy as a little burrito. 🌯">
+          <span>🌯</span><strong>Burrito mode</strong><small>Blanket. Pillow. Peace.</small>
+        </button>
+        <button class="comfort-card" data-comfort="I have personally ordered 1000 forehead kisses. Delivery may be delayed because I'm not there yet. 😘">
+          <span>😘</span><strong>1000 kisses</strong><small>Redeemable whenever we meet.</small>
+        </button>
+      </div>
+      <div class="comfort-result" id="comfortResult" aria-live="polite">Your comfort selection will appear here. ♡</div>
+    </section>
+
+    <section class="joke-panel panel">
+      <div class="section-heading">
+        <span class="pill">♡ A TINY DISTRACTION</span>
+        <h2>One smile, please?</h2>
+        <p>Very silly jokes. Absolutely no refunds.</p>
+      </div>
+      <div class="joke-face">🥁</div>
+      <p class="joke-text" id="jokeText">Why did the rose get a promotion?</p>
+      <p class="joke-answer" id="jokeAnswer">Because it was outstanding in its field. 🌹</p>
+      <button class="secondary-button" id="jokeButton">Another terrible joke</button>
+    </section>
+
+    <section class="rose-panel panel">
+      <div class="section-heading">
+        <span class="pill">🌹 JUST BECAUSE</span>
+        <h2>A garden that keeps growing for you</h2>
+        <p>Press the button. I'll keep sending roses until the bottom of your screen looks like a garden.</p>
+      </div>
+      <button class="primary-button" id="roseButton">🌹 Send Sarah some roses</button>
+      <p class="rose-caption" id="roseCaption" aria-live="polite">A rose for every reason I adore you. And there are a lot.</p>
+    </section>
+
+    <section class="photo-section panel">
+      <div class="section-heading">
+        <span class="pill">♡ OUR LITTLE MOMENTS</span>
+        <h2>Memories With You</h2>
+        <p>A few snapshots of my favourite person and favourite moments.</p>
+      </div>
+      <div class="photo-grid" id="photoGrid">
+        <label class="photo-upload">
+          <input id="photoInput" type="file" accept="image/*" multiple>
+          <span class="camera">📷</span>
+          <strong>Add our photos</strong>
+          <small>Choose pictures from your device</small>
+        </label>
+        <div class="photo-hint">Photos selected here are previewed on this device. To keep them on the published site, add image files to the <code>assets</code> folder and update the gallery in <code>script.js</code>.</div>
+      </div>
+    </section>
+
+    <section class="reasons panel">
+      <div class="section-heading">
+        <span class="pill">♥ 10 LITTLE THINGS</span>
+        <h2>What I Miss About You</h2>
+        <p>The little and big things I can't wait to experience again when we're together.</p>
+        <div class="ornament tiny"><span></span>♡<span></span></div>
+      </div>
+      <div class="reason-list">
+        <article class="reason"><span class="reason-icon">💗</span><p>Your warm hugs that make everything feel better.</p><span class="number">1</span></article>
+        <article class="reason"><span class="reason-icon">💋</span><p>Hearing your voice in person, not through a screen.</p><span class="number">2</span></article>
+        <article class="reason"><span class="reason-icon">🌷</span><p>Our late-night conversations and silly little jokes.</p><span class="number">3</span></article>
+        <article class="reason"><span class="reason-icon">✨</span><p>Your sleepy little smiles and the way your eyes light up.</p><span class="number">4</span></article>
+        <article class="reason"><span class="reason-icon">🤍</span><p>Holding your hand while we walk together.</p><span class="number">5</span></article>
+        <article class="reason"><span class="reason-icon">🥰</span><p>Your smile — especially when you don't realise I'm looking.</p><span class="number">6</span></article>
+        <article class="reason"><span class="reason-icon">☕</span><p>Doing ordinary things together and making them special.</p><span class="number">7</span></article>
+        <article class="reason"><span class="reason-icon">🫶</span><p>Being the person you can always talk to.</p><span class="number">8</span></article>
+        <article class="reason"><span class="reason-icon">🌙</span><p>Falling asleep after saying goodnight face to face.</p><span class="number">9</span></article>
+        <article class="reason"><span class="reason-icon">❤️</span><p>Simply having you beside me. That's my favourite place.</p><span class="number">10</span></article>
+      </div>
+    </section>
+
+    <section class="countdown panel">
+      <span class="pill">UNTIL WE MEET AGAIN</span>
+      <h2>Every day is one day closer.</h2>
+      <p>No matter how many miles are between us, we're still on the same team.</p>
+      <div class="countdown-note">Distance is temporary. You are my favourite constant. ♡</div>
+    </section>
+
+    <section class="final-note panel" id="love-note">
+      <span class="pill">♡ OPEN WHEN YOU NEED A REMINDER</span>
+      <h2>A Note For Sarah</h2>
+      <div class="letter">
+        <p class="salutation">My dearest Sarah,</p>
+        <p>I wish I could be beside you right now. I'd bring you your favourite treats, make sure you're comfortable, give you the longest hug, and let you decide whether you want cuddles, quiet, snacks, distractions, or all four.</p>
+        <p>I know some days can feel heavier than others. You don't have to pretend to be happy for me, and you don't have to do anything except take care of yourself. I'm here for the grumpy moments, the sleepy moments, the silly moments, and every version of you in between.</p>
+        <p>Since I can't magically appear at your door just yet, I made you this tiny corner of the internet. It comes with a garden of roses, some questionable jokes, and a very serious supply of virtual hugs. None of it is quite as good as being there with you, but I hope it makes today feel a little softer.</p>
+        <p>Please remember that you're loved on your best days and your hardest ones. You never have to earn that love by smiling or being cheerful. You're already more than enough, exactly as you are.</p>
+        <p class="signoff">Sending you all my love, a thousand kisses, and the biggest hug. <span>♥</span></p>
+        <p class="signature">Always yours,</p>
+        <p class="signature-name">Your favourite human ♡</p>
+      </div>
+      <button id="hugButton" class="secondary-button">Send me a hug 🤗</button>
+      <p id="hugMessage" class="live-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Made with love, just for Sarah <span>♥</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
