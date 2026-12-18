@@ -1,25 +1,22 @@
 # For Sarah, With Love — GitHub Pages website
 
-A responsive static love website with a playful comfort corner, joke button, interactive messages, and animated roses made with layered CSS petals, stems, and leaves.
+A responsive static love website with a comfort corner, playful joke button, interactive messages, and animated rose plants. Each rose uses a transparent botanical image and rises from the bottom before gently swaying.
 
 ## Preview locally
-Open `index.html` in your browser.
+Open `index.html` in your browser. Keep the `assets` folder alongside the HTML file so the rose images load.
 
 ## Publish with GitHub Pages
-1. Create or use your public repository.
-2. Upload the contents of this folder (make sure `index.html` is in the repository root).
+1. Open the repository used for the website.
+2. Upload or replace the files and the complete `assets` folder (make sure `index.html` is in the repository root).
 3. Open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**.
 5. Select branch `main` and folder `/ (root)`, then Save.
-6. Visit your GitHub Pages URL after publishing finishes.
-
-## Update an existing GitHub Pages site
-To apply changes to a site already published, upload the updated `index.html`, `style.css`, and `script.js` files to the same repository location, replacing the older versions, then click **Commit changes**. GitHub Pages will redeploy automatically.
+6. Open the published GitHub Pages URL after deployment completes.
 
 ## Personalise it
-- Edit the letter and signature near the bottom of `index.html`.
-- Add permanent photos to `assets/` and place image tags in the gallery. The upload picker currently creates temporary browser previews only.
-- Change colours, layout, and rose animations in `style.css`.
+- Update the letter and signature near the bottom of `index.html`.
+- Change colours, layout, and rose animation in `style.css`.
 - Change messages and jokes in `script.js`.
+- Replace `assets/rose.png` to use a different rose image, keeping the same filename.
 
 No server or database is required. Google Fonts are loaded from the internet; the website itself is static.

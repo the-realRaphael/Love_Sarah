@@ -66,47 +66,31 @@ function heartBurst() {
   }
 }
 
-// Roses rise from the bottom edge, open in layered petals, and sway gently.
+// Full rose artwork (not a generic flower shape) grows up from the bottom of the screen.
 const roseGarden = document.getElementById("roseGarden");
-function petalRing(className, count, offset = 0) {
-  const petals = Array.from({ length: count }, (_, index) => {
-    const angle = (360 / count) * index + offset;
-    return `<i class="rose-petal" style="--angle:${angle}deg"></i>`;
-  }).join("");
-  return `<div class="petal-ring ${className}">${petals}</div>`;
-}
-
-function addRose(left, scale = 1, lean = 0) {
+function addRose(left, scale = 1) {
   const rose = document.createElement("div");
-  const stemHeight = 132 + Math.random() * 66;
-  const delay = Math.round(Math.random() * 170);
+  const width = 82 + Math.random() * 48;
+  const height = width * 1.5;
+  const delay = Math.round(Math.random() * 220);
   rose.className = "rose";
-  rose.style.left = `calc(${left}% - 52px)`;
-  rose.style.setProperty("--lean", `${lean}deg`);
+  rose.style.left = `calc(${left}% - ${width / 2}px)`;
+  rose.style.setProperty("--rose-width", `${width}px`);
+  rose.style.setProperty("--rose-height", `${height}px`);
   rose.style.setProperty("--scale", scale.toFixed(2));
-  rose.style.setProperty("--stem-height", `${stemHeight}px`);
   rose.style.setProperty("--rise-delay", `${delay}ms`);
-  rose.style.setProperty("--sway-duration", `${4.1 + Math.random() * 2.5}s`);
+  rose.style.setProperty("--sway-duration", `${4.3 + Math.random() * 3}s`);
   rose.style.setProperty("--sway-delay", `${Math.random() * -4}s`);
-  rose.innerHTML = `
-    <div class="rose-plant">
-      <div class="rose-stem"></div>
-      <i class="rose-leaf left"></i>
-      <i class="rose-leaf right"></i>
-      <i class="rose-leaf lower"></i>
-      <i class="rose-thorn one"></i>
-      <i class="rose-thorn two"></i>
-      <div class="rose-flower">
-        ${petalRing("outer", 8, 0)}
-        ${petalRing("middle", 7, 18)}
-        ${petalRing("inner", 5, 36)}
-        <i class="rose-heart"></i>
-      </div>
-    </div>`;
+  const image = document.createElement("img");
+  image.className = "rose-image";
+  image.src = "assets/rose.png";
+  image.alt = "";
+  image.draggable = false;
+  rose.appendChild(image);
   roseGarden.appendChild(rose);
 
-  // Prevent an unlimited number of flowers from accumulating after repeated taps.
-  while (roseGarden.children.length > 28) {
+  // Keep the page light even if the rose button is pressed repeatedly.
+  while (roseGarden.children.length > 26) {
     roseGarden.firstElementChild.remove();
   }
 }
@@ -114,10 +98,9 @@ function addRose(left, scale = 1, lean = 0) {
 function sendRoseBouquet(count = 7) {
   for (let i = 0; i < count; i++) {
     setTimeout(() => {
-      const left = 3 + Math.random() * 94;
-      const scale = .68 + Math.random() * .48;
-      const lean = (Math.random() - .5) * 15;
-      addRose(left, scale, lean);
+      const left = 4 + Math.random() * 92;
+      const scale = .78 + Math.random() * .32;
+      addRose(left, scale);
     }, i * 145);
   }
 }
@@ -139,16 +122,3 @@ document.getElementById("hugButton").addEventListener("click", () => {
 
 // A small first bouquet appears automatically as the page opens.
 window.addEventListener("load", () => setTimeout(() => sendRoseBouquet(6), 650));
-
-// Photo selection creates local previews in the browser only.
-document.getElementById("photoInput").addEventListener("change", event => {
-  const grid = document.getElementById("photoGrid");
-  [...event.target.files].forEach(file => {
-    if (!file.type.startsWith("image/")) return;
-    const img = document.createElement("img");
-    img.className = "uploaded-photo";
-    img.alt = "A favourite memory with Sarah";
-    img.src = URL.createObjectURL(file);
-    grid.insertBefore(img, grid.querySelector(".photo-hint"));
-  });
-});
